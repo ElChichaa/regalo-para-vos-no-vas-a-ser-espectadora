@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Para Bian ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive;
+      background: url('https://i.imgur.com/lUGC2Rk.png');
+      background-size: cover;
+      text-align: center;
+      color: #b30059;
+      overflow-x: hidden;
+    }
+
+    .hidden { display: none; }
+    h1, h2 { margin-top: 20px; }
+
+    .buttons-love button, .emotion-box button, #hugButton, #infiniteLove {
+      background-color: #ffb6c1;
+      border: none;
+      padding: 15px 25px;
+      margin: 10px;
+      border-radius: 20px;
+      font-size: 1.1em;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .buttons-love button:hover,
+    .emotion-box button:hover,
+    #hugButton:hover,
+    #infiniteLove:hover {
+      transform: scale(1.1);
+      background-color: #ff69b4;
+    }
+
+    .thermometer {
+      margin: 20px auto;
+      width: 80%;
+      height: 30px;
+      background-color: #eee;
+      border-radius: 20px;
+      border: 2px solid #ff69b4;
+    }
+
+    .level {
+      height: 100%;
+      background-color: #ff1493;
+      width: 0%;
+      transition: width 0.5s;
+    }
+
+    .hearts, .floatHearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 999;
+    }
+
+    .heart, .floatHeart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: url('https://i.imgur.com/qkKyI5T.png') no-repeat;
+      background-size: contain;
+      animation: fall 4s linear infinite;
+    }
+
+    .floatHeart {
+      animation: float 6s linear infinite;
+      opacity: 0.5;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(100vh); opacity: 0; }
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-100vh); }
+    }
+
+    .emotion-box {
+      background: #ffe6f2;
+      padding: 20px;
+      border-radius: 20px;
+      margin: 30px auto;
+      width: 80%;
+    }
+
+    .hug-heart {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 5em;
+      animation: pop 0.8s ease forwards;
+      z-index: 10000;
+    }
+
+    @keyframes pop {
+      0% { transform: translate(-50%, -50%) scale(0); }
+      100% { transform: translate(-50%, -50%) scale(1); }
+    }
+
+    .night-mode {
+      background: #0d1b2a;
+      color: white;
+    }
+
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      width: 100vw;
+      background: transparent url('https://i.imgur.com/DBvujDA.png') repeat;
+      opacity: 0.3;
+      z-index: 0;
+    }
+
+    .popup {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 192, 203, 0.9);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+
+    .box {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .box button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 20px;
+      background-color: pink;
+      cursor: pointer;
+    }
+
+    #lovePhrase {
+      margin-top: 10px;
+      font-style: italic;
+      color: #d6006f;
+    }
+  </style>
+</head>
+<body>
+  <div class="popup" id="popup">
+    <div class="box">
+      <h2>🎁 ¡Sorpresa para vos Bian! 🎁</h2>
+      <p>Este rincón está hecho con mucho amor 💖</p>
+      <button onclick="startLove()">Abrir</button>
+    </div>
+  </div>
+
+  <div id="mainContent" class="hidden">
+    <h1>💗 Bienvenida Bian 💗</h1>
+
+    <div class="buttons-love">
+      <button onclick="increaseLove(10)">💌 Te amo más que ayer</button>
+      <button onclick="increaseLove(15)">🌟 Eres mi mundo</button>
+      <button onclick="increaseLove(20)">💕 Abrazarte es mi paz</button>
+      <button onclick="increaseLove(25)">😍 Me haces muy feliz</button>
+    </div>
+    <p id="lovePhrase"></p>
+
+    <h2>Termómetro del Amor 💕</h2>
+    <div class="thermometer">
+      <div class="level" id="loveLevel"></div>
+    </div>
+
+    <button id="hugButton" onclick="showHug()">🫂 Quiero un abrazo</button>
+    <button id="infiniteLove" onclick="toggleInfiniteLove()">💞 Amor Infinito</button>
+
+    <div class="emotion-box">
+      <h2>Tocame cuando estés...</h2>
+      <button onclick="emotion('feliz')">😄 Feliz</button>
+      <button onclick="emotion('triste')">😢 Triste</button>
+      <button onclick="emotion('estresada')">😩 Estresada</button>
+      <button onclick="emotion('mimada')">🥰 Necesitás mimos</button>
+      <p id="emotionText"></p>
+    </div>
+
+    <div class="hearts" id="heartsContainer"></div>
+    <div class="floatHearts" id="floatHearts"></div>
+    <div class="stars" id="stars" style="display: none;"></div>
+  </div>
+
+  <script>
+    let level = 0;
+    const loveLevel = document.getElementById("loveLevel");
+    const lovePhrase = document.getElementById("lovePhrase");
+    const emotionText = document.getElementById("emotionText");
+    const floatHearts = document.getElementById("floatHearts");
+    let infiniteActive = false;
+
+    const phrases = [
+      "Sos el sueño que nunca quiero dejar de soñar.",
+      "Te pienso y sonrío sin darme cuenta.",
+      "Sos mi lugar favorito en el mundo.",
+      "Con vos, todo tiene sentido.",
+      "Te amo con todas mis sonrisas."
+    ];
+
+    const emotionPhrases = {
+      feliz: [
+        "¡Qué lindo verte así! Nunca cambies 🌞",
+        "Tu alegría es mi alegría 💕"
+      ],
+      triste: [
+        "Estoy con vos, siempre 💗",
+        "Te abrazo con el alma 💫"
+      ],
+      estresada: [
+        "Respirá, tomá un matecito y relajá 🌿",
+        "Todo va a estar bien, yo te acompaño 🤗"
+      ],
+      mimada: [
+        "Te merecés todos los mimos del universo 💖",
+        "Vení que te lleno de besos 😘"
+      ]
+    };
+
+    function startLove() {
+      document.getElementById("popup").style.display = "none";
+      document.getElementById("mainContent").classList.remove("hidden");
+    }
+
+    function increaseLove(amount) {
+      level += amount;
+      if (level > 100) level = 100;
+      loveLevel.style.width = level + "%";
+      lovePhrase.textContent = phrases[Math.floor(Math.random() * phrases.length)];
+      if (level >= 100) {
+        showHearts();
+        setTimeout(() => {
+          alert("💌 'Si el corazón se cansa de querer, ¿qué queda?' - Mario Benedetti 💌");
+        }, 1500);
+      }
+    }
+
+    function showHearts() {
+      const container = document.getElementById("heartsContainer");
+      for (let i = 0; i < 20; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = 2 + Math.random() * 3 + "s";
+        container.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+      }
+    }
+
+    function emotion(state) {
+      const frases = emotionPhrases[state];
+      const index = Math.floor(Math.random() * frases.length);
+      emotionText.textContent = frases[index];
+      showHearts();
+    }
+
+    function showHug() {
+      const hug = document.createElement("div");
+      hug.classList.add("hug-heart");
+      hug.textContent = "❤️";
+      document.body.appendChild(hug);
+      setTimeout(() => hug.remove(), 1500);
+    }
+
+    function toggleInfiniteLove() {
+      infiniteActive = !infiniteActive;
+      if (infiniteActive) {
+        const interval = setInterval(() => {
+          if (!infiniteActive) return clearInterval(interval);
+          const heart = document.createElement("div");
+          heart.classList.add("floatHeart");
+          heart.style.left = Math.random() * 100 + "vw";
+          floatHearts.appendChild(heart);
+          setTimeout(() => heart.remove(), 6000);
+        }, 400);
+        alert("💕 Modo Amor Infinito activado 💕");
+      } else {
+        floatHearts.innerHTML = "";
+        alert("Modo Amor Infinito desactivado");
+      }
+    }
+
+    // Activar modo noche si es de noche
+    const hour = new Date().getHours();
+    if (hour >= 21 || hour < 6) {
+      document.body.classList.add("night-mode");
+      document.getElementById("stars").style.display = "block";
+    }
+  </script>
+</body>
+</html>
